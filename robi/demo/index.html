@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RObi — Demo de lectoescritura</title>
+  <meta name="description" content="Probá la interfaz de RObi con actividades de letras, sílabas y palabras.">
+  <link rel="icon" href="robi-base.png" type="image/png">
+  <link rel="stylesheet" href="interfaz.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="interfaz.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+
+
+<!-- ═════ Degradados compartidos por las dos caras de Robi ═════
+     Van en un SVG de tamaño cero y siempre presente, así las referencias
+     url(#...) funcionan tanto en la bienvenida como en la actividad, sin
+     depender de cuál de las dos esté visible en ese momento. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Degradado del ojo brillante, inspirado en el sombreado del original. -->
+    <linearGradient id="grad-ojo-robot" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#050506" />
+      <stop offset="62%" stop-color="#080809" />
+      <stop offset="100%" stop-color="#414145" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Pantalla de bienvenida -->
+<div class="pantalla-bienvenida" id="pantalla-bienvenida">
+  <!-- Cara de Robi grande en la bienvenida -->
+  <svg class="robi-cara-bienvenida" viewBox="0 0 1315 1197" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <image class="robi-ilustracion" href="robi-base.png" xlink:href="robi-base.png" x="0" y="0" width="1315" height="1197" />
+    <g class="ojos-parpadean">
+      <g class="ojo-grupo">
+        <ellipse class="ojo-marco" cx="383" cy="775" rx="138" ry="138" />
+        <ellipse class="ojo-anillo" cx="383" cy="775" rx="129" ry="129" />
+        <ellipse class="ojo-borde-claro" cx="383" cy="775" rx="119" ry="119" />
+        <ellipse class="ojo-negro" cx="383" cy="775" rx="108" ry="110" />
+        <ellipse class="brillo" cx="344" cy="731" rx="35" ry="26" transform="rotate(-35 344 731)" />
+        <circle class="ojito" cx="439" cy="714" r="13" />
+        <circle class="brillo" cx="327" cy="767" r="11" />
+        <circle class="punto" cx="340" cy="832" r="5" />
+        <path class="destello" d="M 444 828 L 449 842 L 463 847 L 449 851 L 444 865 L 440 851 L 426 847 L 440 842 Z" />
+      </g>
+      <g class="ojo-grupo">
+        <ellipse class="ojo-marco" cx="930" cy="775" rx="138" ry="138" />
+        <ellipse class="ojo-anillo" cx="930" cy="775" rx="129" ry="129" />
+        <ellipse class="ojo-borde-claro" cx="930" cy="775" rx="119" ry="119" />
+        <ellipse class="ojo-negro" cx="930" cy="775" rx="108" ry="110" />
+        <ellipse class="brillo" cx="891" cy="731" rx="35" ry="26" transform="rotate(-35 891 731)" />
+        <circle class="ojito" cx="986" cy="714" r="13" />
+        <circle class="brillo" cx="874" cy="767" r="11" />
+        <circle class="punto" cx="887" cy="832" r="5" />
+        <path class="destello" d="M 991 828 L 996 842 L 1010 847 L 996 851 L 991 865 L 987 851 L 973 847 L 987 842 Z" />
+      </g>
+    </g>
+    <path class="boca" d="M 564 882 C 564 920 622 930 655 900 C 688 930 746 920 746 882" />
+  </svg>
+  <h1 class="bienvenida-titulo">¡Hola! Soy RObi</h1>
+  <p class="bienvenida-subtitulo">Practicá letras, sílabas y palabras con dibujos.</p>
+  <div class="bienvenida-form">
+    <button class="bienvenida-boton" id="empezar" type="button">¡Empezar!</button>
+    <p id="carga" role="status"></p>
+    <noscript>Activá JavaScript para probar la demo.</noscript>
+    <a class="demo-link" href="../">Volver a la ficha de RObi</a>
+  </div>
+</div>
+
+<main class="escenario" id="escenario" hidden>
+  <h1 class="solo-lectores">Demo de RObi</h1>
+  <div class="barra-progreso" id="barra-progreso">
+    <span id="progreso-texto"></span>
+    <div class="puntos" id="progreso-puntos" aria-hidden="true"></div>
+  </div>
+  <div class="tarjeta">
+
+    <!-- ═══ Columna izquierda: Robi + burbuja ═══ -->
+    <div class="col-robi">
+      <!-- Cara de Robi (SVG inline) -->
+      <svg class="robi-cara" viewBox="0 0 1315 1197" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+        <image class="robi-ilustracion" href="robi-base.png" xlink:href="robi-base.png" x="0" y="0" width="1315" height="1197" />
+        <!-- Ojos y boca se dibujan por separado para permitir animar cada rasgo. -->
+        <g id="ojo-izq">
+          <ellipse class="ojo-marco" cx="383" cy="775" rx="138" ry="138" />
+          <ellipse class="ojo-anillo" cx="383" cy="775" rx="129" ry="129" />
+          <ellipse class="ojo-borde-claro" cx="383" cy="775" rx="119" ry="119" />
+          <ellipse class="ojo-negro" cx="383" cy="775" rx="108" ry="110" />
+          <ellipse class="brillo" cx="344" cy="731" rx="35" ry="26" transform="rotate(-35 344 731)" />
+          <circle class="ojito" cx="439" cy="714" r="13" />
+          <circle class="brillo" cx="327" cy="767" r="11" />
+          <circle class="punto" cx="340" cy="832" r="5" />
+          <path class="destello" d="M 444 828 L 449 842 L 463 847 L 449 851 L 444 865 L 440 851 L 426 847 L 440 842 Z" />
+        </g>
+        <g id="ojo-der">
+          <ellipse class="ojo-marco" cx="930" cy="775" rx="138" ry="138" />
+          <ellipse class="ojo-anillo" cx="930" cy="775" rx="129" ry="129" />
+          <ellipse class="ojo-borde-claro" cx="930" cy="775" rx="119" ry="119" />
+          <ellipse class="ojo-negro" cx="930" cy="775" rx="108" ry="110" />
+          <ellipse class="brillo" cx="891" cy="731" rx="35" ry="26" transform="rotate(-35 891 731)" />
+          <circle class="ojito" cx="986" cy="714" r="13" />
+          <circle class="brillo" cx="874" cy="767" r="11" />
+          <circle class="punto" cx="887" cy="832" r="5" />
+          <path class="destello" d="M 991 828 L 996 842 L 1010 847 L 996 851 L 991 865 L 987 851 L 973 847 L 987 842 Z" />
+        </g>
+        <path id="boca" class="boca" d="M 564 882 C 564 920 622 930 655 900 C 688 930 746 920 746 882" />
+      </svg>
+
+      <div class="robi-burbuja" id="robi-burbuja" role="status"></div>
+    </div>
+    <div class="col-actividad">
+      <div class="zona-central" id="zona-central"></div>
+    </div>
+  </div>
+  <nav class="controles-demo" aria-label="Controles de la demo">
+    <label for="letra">Letra</label>
+    <select id="letra"></select>
+    <label for="grupo">Grupo</label>
+    <select id="grupo">
+      <option value="C">Guiado</option>
+      <option value="B" selected>Intermedio</option>
+      <option value="A">Avanzado</option>
+    </select>
+    <button type="button" id="voz" hidden>Escuchar a RObi</button>
+    <button type="button" id="reiniciar">Reiniciar</button>
+    <a class="demo-link" href="../">Ficha de RObi</a>
+  </nav>
+</main>
+</body>
+</html>

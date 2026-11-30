@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RObi — Agustín Aragón</title>
+  <meta name="description" content="RObi, prototipo de robótica educativa para la alfabetización. Probá la interfaz y consultá la documentación y el esquema de conexión.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RObi — Agustín Aragón">
+  <meta property="og:description" content="Demo de lectoescritura, documentación del proyecto y esquema de conexión de RObi.">
+  <meta property="og:url" content="https://gugusli.github.io/portfolio/robi/">
+  <meta property="og:image" content="https://gugusli.github.io/portfolio/assets/portfolio/robi-robot.webp">
+  <meta property="og:image:alt" content="Modelo del robot educativo RObi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gugusli.github.io/portfolio/robi/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='3' fill='%23842f32'/%3E%3Ctext x='7' y='36' font-size='38' font-family='Georgia' fill='ivory'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style-tinta.css">
+  <link rel="stylesheet" href="ficha.css">
+  <script src="../app.js" defer></script>
+</head>
+<body class="archivo">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead">
+  <div class="nav-inner wrap">
+    <a class="wordmark" href="../index.html#inicio"><span class="seal" lang="ja" aria-hidden="true">静</span>Agustín Aragón</a>
+    <button type="button" class="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal" hidden><span></span><span></span></button>
+    <nav id="menu-principal" class="nav-links" aria-label="Navegación principal">
+      <a href="../index.html#proyectos">Proyectos</a>
+      <a href="../archivo.html">Archivo</a>
+      <a href="../index.html#sobre">Sobre mí</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<svg class="paper-filters" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="fibra-papel" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".09 .14" numOctaves="3" seed="18" result="fibra"/>
+    <feDisplacementMap in="SourceGraphic" in2="fibra" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<main id="contenido" class="archive game-details-page" tabindex="-1">
+  <div class="archive-head wrap">
+    <a class="text-link" href="../archivo.html#robi">Volver al Archivo</a>
+    <div class="detail-cover">
+      <div class="archive-title"><h1>RObi</h1></div>
+      <p class="active-project-meta">Robótica educativa · Proyecto escolar de 2026</p>
+      <p class="archive-deck">Un prototipo interactivo para practicar letras, sílabas y palabras durante la alfabetización inicial.</p>
+      <img class="archive-leaf" src="../assets/portfolio/hojas.svg" alt="" aria-hidden="true" width="345" height="163" decoding="async">
+    </div>
+    <nav class="archive-index robi-enlaces" aria-label="Recursos del proyecto">
+      <a href="demo/">Probar la demo</a>
+      <a href="#documentacion">Documentación</a>
+      <a href="#conexiones">Esquema de conexión</a>
+    </nav>
+  </div>
+
+  <section aria-labelledby="interfaz-title">
+    <div class="wrap game-detail-grid">
+      <div class="game-detail-copy detail-record">
+        <h2 id="interfaz-title">Interfaz de lectoescritura</h2>
+        <p>RObi propone completar palabras a partir de dibujos, identificar sonidos y elegir la imagen que corresponde. Los tres niveles ajustan el conjunto de ejercicios y la cantidad de intentos antes de revelar la respuesta.</p>
+        <p>En la demo podés elegir una letra, responder por escrito o tocar un dibujo. El botón para escuchar a RObi aparece cuando el navegador ofrece lectura en voz alta. El progreso dura lo que dure la ronda.</p>
+        <a class="text-link" href="demo/">Abrir la interfaz</a>
+      </div>
+      <figure class="archive-print detail-mount">
+        <img src="../assets/portfolio/robi-actividad.webp" width="900" height="444" alt="RObi junto a tres dibujos en una actividad para reconocer la letra L." decoding="async">
+        <figcaption>Actividad de discriminación de sonidos iniciales.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="documentacion" aria-labelledby="documentacion-title">
+    <div class="wrap game-detail-grid">
+      <figure class="archive-print detail-mount">
+        <img src="../assets/portfolio/robi-robot.webp" width="850" height="470" alt="Modelo de RObi con carcasa violeta y dos ojos grandes." loading="lazy" decoding="async">
+        <figcaption>Modelo del prototipo físico.</figcaption>
+      </figure>
+      <div class="game-detail-copy detail-record">
+        <h2 id="documentacion-title">Documentación del proyecto</h2>
+        <p>El informe reúne el objetivo pedagógico, los requisitos de aula, el diseño del robot, la arquitectura, las pruebas técnicas y el cronograma. La validación con estudiantes figura como pendiente en el informe.</p>
+        <p>El prototipo local cuenta con una interfaz web en Flask, reconocimiento de voz con Vosk y un banco de ejercicios. El sistema compara las respuestas con variantes aceptadas y utiliza OpenRouter para redactar intervenciones de RObi.</p>
+        <p><strong>Equipo.</strong> Alondra Peralta (diseño y hardware), Enzo Kundt (programación de la placa), Mateo Aguirre (documentación) y Diego Agustín Aragón (IA e interfaz).</p>
+        <a class="text-link" href="documentacion-robi.docx" download>Descargar documentación (Word)</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="conexiones" aria-labelledby="conexiones-title">
+    <div class="wrap">
+      <h2 class="detail-section-title" id="conexiones-title">Esquema de conexión</h2>
+      <p class="robi-esquema-texto">El esquema del prototipo muestra el Arduino Nano y el regulador LM317 junto a los cuatro servomotores SG90 que controlan el movimiento horizontal y vertical de los dos ojos.</p>
+      <figure class="archive-print detail-mount robi-esquema">
+        <a href="esquema-conexion.png" aria-label="Ampliar el esquema de conexión de RObi">
+          <img src="esquema-conexion.png" width="2400" height="1260" alt="Circuito en protoboard con un Arduino Nano, un regulador LM317 y cuatro servomotores SG90, uno por eje de cada ojo." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Esquema del equipo realizado en Cirkit Designer.</figcaption>
+      </figure>
+      <a class="text-link" href="esquema-conexion.png" download>Descargar esquema (PNG)</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="creditos-title">
+    <div class="wrap game-detail-copy">
+      <h2 id="creditos-title">Créditos de pictogramas</h2>
+      <p>Pictogramas de Sergio Palao para ARASAAC, Gobierno de Aragón, bajo licencia Creative Commons BY-NC-SA 4.0. <a href="demo/CREDITOS.md">Ver créditos por imagen</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="footer-art" aria-hidden="true">
+    <img class="footer-emblem" src="../assets/portfolio/emblema.svg" width="176" height="176" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="footer-bloom" src="../assets/portfolio/flor.svg" width="360" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  </div>
+  <div class="wrap">
+    <div class="ft">
+      <div class="ft-left">
+        <span class="ft-logo">Agustín Aragón</span>
+        <span class="seal" lang="ja" aria-hidden="true">静</span>
+        <span class="ft-jp" lang="ja">静寂の声</span>
+      </div>
+      <div class="ft-meta">
+        Portfolio diseñado y desarrollado por Agustín Aragón<br>
+        desarrollador indie de videojuegos
+      </div>
+    </div>
+    <div class="ft-seren">
+      <span class="sl-dim">&gt;</span> archivo cerrado. aragón, d.a. · sistema: activo
+    </div>
+  </div>
+</footer>
+</body>
+</html>

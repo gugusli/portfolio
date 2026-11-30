@@ -1,0 +1,14 @@
+.robi-enlaces { row-gap: .6rem; }
+
+.robi-esquema-texto {
+  max-width: 65ch;
+  margin-bottom: 1.25rem;
+}
+
+.robi-esquema {
+  margin: 0 auto 1rem;
+  max-width: 1000px;
+  rotate: 0deg;
+}
+
+.robi-esquema img { width: 100%; height: auto; }

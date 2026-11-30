@@ -3160,3 +3160,10 @@ footer .ft-meta {
 @keyframes intro-finish {
   to { visibility: hidden; }
 }
+
+.robi-copy .robi-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-top: .8rem;
+}
