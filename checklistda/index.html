@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Probá ChecklistDA, una lista personal de series y películas.">
+  <title>ChecklistDA — Lista de series y películas</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a href="../archivo.html#checklistda">← Volver al portfolio</a>
+  </header>
+  <main class="checklist">
+    <section class="formulario" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Nueva ficha</h2>
+      <form id="ficha">
+        <label for="titulo">Título</label>
+        <input id="titulo" name="titulo" required maxlength="120" placeholder="Nombre de la serie o película">
+        <label for="sinopsis">Sinopsis</label>
+        <textarea id="sinopsis" name="sinopsis" rows="3" maxlength="600"></textarea>
+        <label for="resena">Mi reseña</label>
+        <textarea id="resena" name="resena" rows="3" maxlength="600"></textarea>
+        <div class="acciones">
+          <button class="guardar" type="submit">Guardar ficha</button>
+          <button class="secundario" id="cancelar" type="button" hidden>Cancelar</button>
+        </div>
+      </form>
+      <p class="estado" id="estado" role="status"></p>
+    </section>
+
+    <section class="listado" aria-labelledby="titulo-lista">
+      <div class="lista-header">
+        <h1 id="titulo-lista">Mi <span>Checklist</span></h1>
+        <p>Series y películas. Los cambios de esta demo se guardan en este navegador.</p>
+      </div>
+      <div class="fichas" id="fichas"></div>
+      <p id="lista-vacia" hidden>Todavía no agregaste ninguna ficha.</p>
+      <noscript>Activá JavaScript para usar la lista.</noscript>
+    </section>
+  </main>
+
+  <template id="plantilla-ficha">
+    <article class="ficha">
+      <h3></h3>
+      <dl>
+        <div class="sinopsis">
+          <dt>Sinopsis</dt>
+          <dd></dd>
+        </div>
+        <div class="resena">
+          <dt>Mi reseña</dt>
+          <dd></dd>
+        </div>
+      </dl>
+      <div class="acciones">
+        <button class="editar" type="button">Editar</button>
+        <button class="eliminar" type="button">Eliminar</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
