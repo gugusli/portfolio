@@ -10,6 +10,7 @@ const botonVoz = document.getElementById('voz');
 const zona = document.getElementById('zona-central');
 const burbuja = document.getElementById('robi-burbuja');
 const intentosPorGrupo = { A: 2, B: 3, C: 4 };
+const actividadesPorRonda = 5;
 const etiquetasRespuesta = {
   completar_palabra: 'Escribí la letra',
   discriminacion: 'Escribí el nombre de un dibujo',
@@ -19,6 +20,7 @@ const etiquetasRespuesta = {
 
 let banco = [];
 let actividades = [];
+let inicioRonda = 0;
 let indice = 0;
 let intentos = 0;
 let modo = 'PREGUNTAR';
@@ -45,14 +47,14 @@ empezar.addEventListener('click', async () => {
   }
 });
 
-selectorLetra.addEventListener('change', comenzarRonda);
-selectorGrupo.addEventListener('change', comenzarRonda);
+selectorLetra.addEventListener('change', () => comenzarRonda());
+selectorGrupo.addEventListener('change', () => comenzarRonda());
 document.getElementById('reiniciar').addEventListener('click', () => {
-  comenzarRonda();
+  comenzarRonda(inicioRonda);
   enfocarActividad();
 });
 
-function comenzarRonda() {
+function comenzarRonda(desplazamiento = 0) {
   const grupo = selectorGrupo.value;
   for (const opcion of selectorLetra.options) {
     opcion.disabled = !banco.some(actividad => actividad.letra_foco === opcion.value
@@ -61,8 +63,10 @@ function comenzarRonda() {
   if (selectorLetra.selectedOptions[0]?.disabled) {
     selectorLetra.value = [...selectorLetra.options].find(opcion => !opcion.disabled).value;
   }
-  actividades = banco.filter(actividad => actividad.letra_foco === selectorLetra.value
-    && actividad.grupo_objetivo.includes(grupo)).slice(0, 5);
+  const elegibles = banco.filter(actividad => actividad.letra_foco === selectorLetra.value
+    && actividad.grupo_objetivo.includes(grupo));
+  inicioRonda = desplazamiento < elegibles.length ? desplazamiento : 0;
+  actividades = elegibles.slice(inicioRonda, inicioRonda + actividadesPorRonda);
   indice = 0;
   intentos = 0;
   modo = 'PREGUNTAR';
@@ -119,7 +123,7 @@ function renderizar() {
     burbuja.textContent = '¡Terminaste la ronda! Podés volver a jugar o elegir otra letra.';
     zona.innerHTML = '<h2 class="resultado-demo">¡Lo lograste!</h2><button class="bienvenida-boton paso-demo" type="button">Otra ronda</button>';
     zona.querySelector('button').addEventListener('click', () => {
-      comenzarRonda();
+      comenzarRonda(inicioRonda + actividadesPorRonda);
       enfocarActividad();
     });
     return;
