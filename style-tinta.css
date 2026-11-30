@@ -2391,6 +2391,11 @@ main.game-details-page > #jugabilidad {
   rotate: 1.35deg;
 }
 
+.archive-print--compact {
+  max-width: clamp(14rem, 25vw, 18rem);
+  justify-self: center;
+}
+
 .archive-projects article:nth-child(odd) .archive-print,
 .robi .archive-print:last-child {
   rotate: -1.2deg;
