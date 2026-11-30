@@ -1,5 +1,13 @@
 .robi-enlaces { row-gap: .6rem; }
 
+.robi-capturas {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+.robi-capturas .archive-print { rotate: 0deg; }
+
 .robi-esquema-texto {
   max-width: 65ch;
   margin-bottom: 1.25rem;
